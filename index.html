@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sumaiya Khan</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background-color: #1a0105; font-family: 'Georgia', serif;
+            -webkit-tap-highlight-color: transparent; /* Removes blue highlight on tap */
+        }
+
+        /* Feature 4: Mobile-Optimized Smooth Lava Glow */
+        #lava-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, #590d22, #a4133c, #c9184a, #ff4d6d);
+            background-size: 100% 400%;
+            animation: lavaMove 12s ease infinite;
+            z-index: 1;
+        }
+        @keyframes lavaMove { 0%{background-position:50% 0%} 50%{background-position:50% 100%} 100%{background-position:50% 0%} }
+
+        /* Slideshow Container */
+        .slideshow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; display: none; }
+        
+        .mySlides { 
+            position: absolute; width: 100%; height: 100%; 
+            object-fit: cover; /* This is perfect for vertical mobile photos */
+            display: none; 
+        }
+
+        /* Feature 3: Mobile Date Counter */
+        #counter-box {
+            position: absolute; top: env(safe-area-inset-top, 20px); 
+            width: 100%; text-align: center;
+            color: rgba(255,255,255,0.9); z-index: 15; 
+            font-size: 0.85rem; letter-spacing: 1px;
+            display: none;
+        }
+
+        /* Love Lines: Positioned for Mobile Thumbs */
+        .love-line {
+            position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%);
+            text-align: center; color: white; z-index: 10; width: 85%;
+            font-size: 1.4rem; font-style: italic; 
+            text-shadow: 0px 4px 15px rgba(0,0,0,1);
+            line-height: 1.3;
+        }
+
+        /* Final Slide Style */
+        #finalSlide {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: #590d22;
+            z-index: 100; justify-content: center; align-items: center;
+            flex-direction: column; text-align: center; color: white; padding: 30px;
+        }
+
+        .welcome-screen {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; z-index: 20; color: white; width: 85%;
+        }
+
+        .btn {
+            padding: 18px 45px; font-size: 1.2rem; border-radius: 50px; border: none;
+            background: #ff4d6d; color: white; cursor: pointer; font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); -webkit-appearance: none;
+        }
+
+        /* Floating Hearts */
+        .float-element {
+            position: absolute; pointer-events: none; z-index: 15;
+            animation: floatUp 3.5s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-15vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Ken Burns Cinematic Animation */
+        .kenBurns { animation: kb 6.5s ease-out forwards; }
+        @keyframes kb { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+    </style>
+</head>
+<body ontouchstart="explode(event)">
+
+    <audio id="myAudio" loop>
+        <source src="mysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="lava-bg"></div>
+
+    <div id="counter-box">
+        Together for: <span id="timer"></span>
+    </div>
+
+    <div class="welcome-screen" id="welcome">
+        <h1 style="font-size: 2.6rem; margin-bottom: 10px;">Hi Sumaiya! ❤️</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px;">A special digital journey created just for you by Sarfuddin.</p>
+        <button class="btn" onclick="reveal()">Start Experience</button>
+    </div>
+
+    <div class="slideshow" id="slideshow">
+        <div id="slide-wrapper"></div>
+        <div id="love-line-container" class="love-line"></div>
+    </div>
+
+    <div id="finalSlide">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">Lots of Love ❤️</h1>
+        <h2 id="signature" style="font-size: 1.8rem; color: #ffb3c1; min-height: 2.5rem;"></h2>
+        <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">Keep this close to your heart.</p>
+    </div>
+
+    <script>
+        const photos = [
+            {src: "pic1.jpeg", line: "In your eyes, I found my peaceful home."},
+            {src: "pic2.jpeg", line: "Every second with you is a blessing."},
+            {src: "pic3.jpeg", line: "You are the melody to my heart's song."},
+            {src: "pic4.jpeg", line: "I promise to hold your hand forever."},
+            {src: "pic5.jpeg", line: "My world is brighter because of you."},
+            {src: "pic6.jpeg", line: "You are my dream come true, Sumaiya."},
+            {src: "pic7.jpeg", line: "Your smile is my favorite view."},
+            {src: "pic8.jpeg", line: "Together is the only place I want to be."},
+            {src: "pic9.jpeg", line: "I love you more with every passing heartbeat."},
+            {src: "pic10.jpeg", line: "You are my forever, today and always."}
+        ];
+
+        let currentIdx = 0;
+        // ANNIVERSARY DATE: Change this (Year, Month-1, Day)
+        const anniversary = new Date("2024-01-01"); 
+
+        function reveal() {
+            const music = document.getElementById('myAudio');
+            music.play();
+            
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('slideshow').style.display = 'block';
+            document.getElementById('counter-box').style.display = 'block';
+            
+            showNextSlide();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+            setInterval(() => spawnElement(null, false), 600);
+        }
+
+        // Optimized for Mobile Touch
+        function explode(e) {
+            const touch = e.touches[0];
+            const x = touch.clientX;
+            const y = touch.clientY;
+            for(let i=0; i<10; i++) spawnElement({x, y}, true);
+        }
+
+        function spawnElement(pos, isExplosion) {
+            const el = document.createElement('div');
+            el.classList.add('float-element');
+            const items = ['❤️', '💖', '✨', '🌸', '🫧'];
+            el.innerHTML = items[Math.floor(Math.random()*items.length)];
+            
+            const startX = pos ? pos.x : Math.random() * window.innerWidth;
+            const startY = pos ? pos.y : window.innerHeight;
+            
+            el.style.left = startX + 'px';
+            el.style.top = startY + 'px';
+            el.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            
+            if(isExplosion) {
+                el.style.transition = "all 0.8s ease-out";
+                setTimeout(() => {
+                    el.style.left = (startX + (Math.random()-0.5)*180) + 'px';
+                    el.style.top = (startY - 180) + 'px';
+                    el.style.opacity = '0';
+                }, 20);
+            }
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - anniversary;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+            document.getElementById('timer').innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
+
+        function showNextSlide() {
+            if (currentIdx >= photos.length) {
+                document.getElementById('slideshow').style.display = 'none';
+                document.getElementById('counter-box').style.display = 'none';
+                document.getElementById('finalSlide').style.display = 'flex';
+                typeSignature();
+                return;
+            }
+
+            const wrapper = document.getElementById('slide-wrapper');
+            const lineContainer = document.getElementById('love-line-container');
+            
+            const img = new Image();
+            img.src = photos[currentIdx].src;
+            img.className = "mySlides kenBurns";
+            img.style.display = "block";
+            
+            wrapper.innerHTML = ""; 
+            wrapper.appendChild(img);
+            
+            lineContainer.innerHTML = photos[currentIdx].line;
+            currentIdx++;
+            setTimeout(showNextSlide, 6000); 
+        }
+
+        function typeSignature() {
+            const text = "From your love, Sarfuddin";
+            let i = 0;
+            const sig = document.getElementById('signature');
+            function type() {
+                if (i < text.length) {
+                    sig.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 120);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
